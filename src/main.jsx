@@ -1,10 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-
-import Listing from './Listing.jsx'
+import "./styles/globals.css"
+import FeedPage from './pages/FeedPage/FeedPage.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <Listing />
+    <FeedPage />
   </StrictMode>,
 )

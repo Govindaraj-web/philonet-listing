@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { MessageSquare, Brain, Zap, UserPlus, MoreVertical } from "lucide-react";
 import "./Listing.css";
+import PostSkeleton from "./PostSkeleton";
+import ActivitySkeleton from "./ActivitySkeleton";
 
 // Helper function to format "time ago"
 const timeAgo = (date) => {
@@ -95,10 +97,9 @@ const Listing = () => {
         <main className="main-content">
           {/* Left Feed */}
           <div className="feed">
-            {loading ? (
-              <p>Loading articles...</p>
-            ) : (
-              articles.map((item, index) => (
+            {loading
+              ? Array.from({ length: 4 }).map((_, i) => <PostSkeleton key={i} />)
+              : articles.map((item, index) => (
                 <div key={index} className="post">
                   {/* Author Info */}
                   <div className="post-header">
@@ -151,38 +152,46 @@ const Listing = () => {
                     </button>
                   </div>
                 </div>
-              ))
-            )}
+              )
+              )}
           </div>
 
           {/* Right Sidebar */}
           <aside className="sidebar">
-            <h3>Latest Activity</h3>
-            {sidebarArticles.map((a, i) => (
-              <div key={i} className="activity-card">
-                <img
-                  src={a.article?.thumbnail_url || "https://via.placeholder.com/40"}
-                  alt="thumb"
-                  className="activity-thumb"
-                  loading="lazy"
-                />
-                <div className="activity-details">
-                  <p className="activity-title">{a.article?.title}</p>
-                  <div className="activity-prof">
+            {loading ? (
+              // show only skeletons while loading
+              Array.from({ length: 6 }).map((_, i) => <ActivitySkeleton key={i} />)
+            ) : (
+              <>
+                <h3>Latest Activity</h3>
+                {sidebarArticles.map((a, i) => (
+                  <div key={i} className="activity-card">
                     <img
-                      src={a.shared_by?.picture || "https://via.placeholder.com/24"}
-                      alt="user"
-                      className="activity-avatar"
+                      src={a.article?.thumbnail_url || "https://via.placeholder.com/40"}
+                      alt="thumb"
+                      className="activity-thumb"
                       loading="lazy"
                     />
-                    <p className="activity-user">
-                      {a.shared_by?.name || "Unknown User"}: {a.article?.description}
-                    </p>
+                    <div className="activity-details">
+                      <p className="activity-title">{a.article?.title}</p>
+                      <div className="activity-prof">
+                        <img
+                          src={a.shared_by?.picture || "https://via.placeholder.com/24"}
+                          alt="user"
+                          className="activity-avatar"
+                          loading="lazy"
+                        />
+                        <p className="activity-user">
+                          {a.shared_by?.name || "Unknown User"}: {a.article?.description}
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-            ))}
+                ))}
+              </>
+            )}
           </aside>
+
         </main>
       </div>
     </div>

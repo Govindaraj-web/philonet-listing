@@ -1,0 +1,140 @@
+.post {
+  background: #0d1117;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.postHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.avatar {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+
+.proNear {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  margin-left: 10px;
+}
+
+.postMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.addBtn {
+  background: #21262d;
+  border: 1px solid #30363d;
+  color: #c9d1d9;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.addBtn:hover {
+  background: #30363d;
+  color: #58a6ff;
+}
+
+.postText {
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.quote {
+  background: #21262d;
+  padding: 10px;
+  border-left: 3px solid #58a6ff;
+  margin: 12px 0;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #8b949e;
+}
+
+.postCard {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  border-radius: 25px;
+  width: 100%;
+  height: 350px;
+  overflow: hidden;
+}
+
+.postLine {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.7);
+  box-sizing: border-box;
+}
+
+.postTitle {
+  font-size: 18px;
+  color: #fff;
+  margin: 0;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.postCategory {
+  font-size: 14px;
+  color: #ccc;
+  margin: 0;
+  max-width: 30%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+}
+
+.postActions {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 5%;
+}
+
+.actionBtn {
+  background: transparent;
+  border: none;
+  color: #58a6ff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+}

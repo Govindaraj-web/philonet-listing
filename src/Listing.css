@@ -12,7 +12,7 @@ body {
 
 }
 
-/* Header */
+/* Header.module */
 header {
   position: fixed;
   width: 95%;
@@ -76,6 +76,10 @@ header nav a:hover {
   border: none;
 }
 
+
+
+/* FeedPage.module */
+
 .content {
   width: 85%;
   display: flex;
@@ -84,8 +88,6 @@ header nav a:hover {
   margin-top: 5%;
   margin-left: 5%;
 }
-
-/* Welcome Section */
 .welcome {
   margin: 24px 0;
   margin-right: 5%;
@@ -103,7 +105,7 @@ header nav a:hover {
   color: #8b949e;
 }
 
-/* Main Layout */
+
 .main-content {
 
   display: flex;
@@ -111,11 +113,13 @@ header nav a:hover {
   align-items: flex-start;
 }
 
-/* Feed (Left) */
 .feed {
   flex: 5;
 }
 
+
+
+/* PostCard.module */
 .post {
   background: #0d1117;
   padding: 16px;
@@ -265,6 +269,12 @@ header nav a:hover {
   height: 16px;
 }
 
+
+
+
+
+
+
 /* Sidebar (Right) */
 .sidebar {
   flex: 2;
@@ -342,3 +352,105 @@ header nav a:hover {
   overflow: hidden;
 }
 
+/* Skeleton Base */
+.skeleton-box {
+  background: linear-gradient(90deg, #2a2f37 25%, #3a3f47 50%, #2a2f37 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Match real post sizes */
+.skeleton .avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.skeleton-line.name {
+  width: 120px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.skeleton-line.meta {
+  width: 80px;
+  height: 12px;
+  margin-top: 6px;
+  border-radius: 4px;
+}
+
+.skeleton-line.full {
+  width: 100%;
+  height: 14px;
+  margin: 12px 0 6px;
+  border-radius: 4px;
+}
+
+.skeleton-line.half {
+  width: 60%;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.skeleton-quote {
+  width: 100%;
+  height: 40px;
+  border-radius: 6px;
+  margin: 12px 0;
+}
+
+.skeleton-img {
+  width: 100%;
+  height: 350px;  /* same as .post-card */
+  border-radius: 25px;
+  margin-top: 12px;
+}
+
+.skeleton-btn {
+  width: 90px;
+  height: 28px;
+  border-radius: 20px;
+}
+
+.skeleton-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+
+
+/* Sidebar Skeleton */
+.skeleton .activity-thumb {
+  width: 50px;
+  height: 50px;
+  border-radius: 6px;
+}
+
+.skeleton-line.activity-title {
+  width: 80%;
+  height: 14px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+
+.skeleton .activity-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+.skeleton-line.activity-user {
+  width: 60%;
+  height: 12px;
+  border-radius: 4px;
+}
