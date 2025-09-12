@@ -20,11 +20,12 @@ const PostHeader = ({ item }) => (
           : "Few hours ago"}
       </p>
     </div>
-
-    <button className={styles.addBtn}>
-      <UserPlus className={styles.icon} /> Add Friend
-    </button>
-    <MoreVertical className={styles.icon} />
+    <div className={styles.headerBtn}>
+      <button className={styles.addBtn}>
+        <UserPlus className={styles.icon} /> Add Friend
+      </button>
+      <MoreVertical className={styles.icon} />
+    </div>
   </div>
 );
 

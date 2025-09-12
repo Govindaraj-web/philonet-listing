@@ -1,24 +1,77 @@
-import React from "react";
+import React, { useState } from "react";
+import { Menu, X } from "lucide-react";
 import styles from "./Header.module.css";
 
 const Header = ({ sticky }) => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const navLinks = [
+    { name: "Home", href: "/" },
+    { name: "Blogs", href: "/" },
+    { name: "About us", href: "/" },
+    { name: "Privacy Policy", href: "/" },
+    { name: "Terms", href: "/" },
+  ];
+
   return (
-    <header className={sticky ? `${styles.header} ${styles.sticky}` : styles.header}>
-      <img className={styles.logo} src="/philonet.png" alt="logo" 
-      style={{ cursor: "pointer" }} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} />
-      <nav>
-        <a href="/">Home</a>
-        <a href="/">Blogs</a>
-        <a href="/">About us</a>
-        <a href="/">Privacy Policy</a>
-        <a href="/">Terms</a>
-      </nav>
-      <div className={styles.profile}>
-        <div className={styles.profileLog}>S</div>
-        SWASTI JAIN
-        <select className={styles.opti}></select>
+    <>
+      <header
+        className={sticky ? `${styles.header} ${styles.sticky}` : styles.header}
+      >
+        <img
+          className={styles.logo}
+          src="/philonet.png"
+          alt="logo"
+          onClick={() =>
+            window.scrollTo({ top: 0, behavior: "smooth" })
+          }
+        />
+
+        {/* Desktop Nav */}
+        <nav className={styles.navLinks}>
+          {navLinks.map((link) => (
+            <a key={link.name} href={link.href}>
+              {link.name}
+            </a>
+          ))}
+        </nav>
+
+        {/* Profile Section */}
+        <div className={styles.profile}>
+          <div className={styles.profileLog}>S</div>
+          SWASTI JAIN
+          <select className={styles.opti}></select>
+        </div>
+
+        {/* Mobile Menu Button */}
+        <button className={styles.menuBtn} onClick={() => setIsMenuOpen(true)}>
+          <Menu size={24} />
+        </button>
+      </header>
+
+      {/* Side Menu (Mobile) */}
+      <div className={`${styles.sideMenu} ${isMenuOpen ? styles.open : ""}`}>
+        <button className={styles.closeBtn} onClick={() => setIsMenuOpen(false)}>
+          <X size={24} />
+        </button>
+
+        <div className={styles.sideLinks}>
+          {navLinks.map((item) => (
+            <span
+              key={item.name}
+              className={styles.sideItem}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {item.name}
+            </span>
+          ))}
+          <div className={styles.sideProfile}>
+            <div className={styles.profileLog}>S</div>
+            SWASTI JAIN
+          </div>
+        </div>
       </div>
-    </header>
+    </>
   );
 };
 

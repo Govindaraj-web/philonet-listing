@@ -29,6 +29,7 @@
 }
 
 .mainContent {
+  width: 75%;
   display: flex;
   gap: 20px;
   align-items: flex-start;
@@ -36,4 +37,14 @@
 
 .feed {
   flex: 5;
+}
+
+@media(max-width:768px) {
+  .content{
+    margin-top: 10%;
+  }
+  .mainContent {
+    width: 100%;
+    align-items: center;
+  }
 }

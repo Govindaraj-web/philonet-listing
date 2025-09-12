@@ -1,15 +1,24 @@
-import React, { useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import Header from "../../components/Header/Header";
 import Sidebar from "../../components/Sidebar/Sidebar";
 import PostCard from "../../components/Post/PostCard";
-import PostSkeleton from "../../components/ui/PostSkeleton"; // ✅ skeleton for posts
+import PostSkeleton from "../../components/ui/PostSkeleton";
+import Loader from "../../components/ui/Loader";
 import { useSticky } from "../../hooks/useSticky";
 import { useArticles } from "../../hooks/useArticles";
 import styles from "./FeedPage.module.css";
 
 const FeedPage = () => {
+  const [isLoaded, setIsLoaded] = useState(false);
+
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoaded(true), 1200);
+    return () => clearTimeout(timer);
+  }, []);
+
   const sticky = useSticky();
-  const { articles, sidebarArticles, loading, hasMore, setPage } = useArticles();
+  const { articles, sidebarArticles, loading, isLoggedIn, hasMore, setPage } = useArticles();
   const observer = useRef();
 
   const lastArticleRef = useCallback(
@@ -28,6 +37,11 @@ const FeedPage = () => {
     [loading, hasMore, setPage]
   );
 
+  if (!isLoaded) {
+    return <Loader />;
+  }
+
+
   return (
     <div className={styles.feedContainer}>
       <Header sticky={sticky} />
@@ -40,7 +54,7 @@ const FeedPage = () => {
 
         <main className={styles.mainContent}>
           <div className={styles.feed}>
-            {/* 🔹 Initial load (no articles yet) → show 3 skeleton posts */}
+
             {loading && articles.length === 0 && (
               <>
                 {[...Array(3)].map((_, i) => (
@@ -62,7 +76,7 @@ const FeedPage = () => {
               }
             })}
 
-            {/* 🔹 Infinite scroll loading → show 2 skeletons at bottom */}
+
             {loading && articles.length > 0 && (
               <>
                 {[...Array(2)].map((_, i) => (
@@ -72,8 +86,10 @@ const FeedPage = () => {
             )}
           </div>
 
-          {/* 🔹 Sidebar skeleton handled inside Sidebar.jsx */}
-          <Sidebar sidebarArticles={sidebarArticles} loading={loading} />
+
+          {isLoggedIn && (
+            <Sidebar sidebarArticles={sidebarArticles} loading={loading} />
+          )}
         </main>
       </div>
     </div>

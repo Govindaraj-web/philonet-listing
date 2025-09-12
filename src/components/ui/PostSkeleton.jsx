@@ -3,7 +3,7 @@ import styles from "./Skeleton.module.css";
 
 const PostSkeleton = () => {
   return (
-    <div className={styles.post} style={{width:"830px"}}>
+    <div className={styles.post}>
       {/* Header */}
       <div className={styles.postHeader}>
         <div className={styles.avatar}></div>

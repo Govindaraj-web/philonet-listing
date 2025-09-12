@@ -1,16 +1,23 @@
 /* Post Skeleton */
 .post {
+  width: 100%;
   background: #0d1117;
   padding: 16px;
   border-radius: 12px;
   margin-bottom: 20px;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   animation: shimmer 1.5s infinite linear;
 }
 
+
 @keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 .postHeader {
@@ -92,6 +99,59 @@
   margin-top: 5%;
 }
 
+@media (max-width: 768px) {
+  .post {
+    padding: 12px;
+    border-radius: 10px;
+
+  }
+
+  .avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .name {
+    width: 90px;
+    height: 12px;
+  }
+
+  .meta {
+    width: 60px;
+    height: 10px;
+  }
+
+  .skeletonBtn {
+    width: 70px;
+    height: 24px;
+  }
+
+  .skeletonIcon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .fullLine {
+    height: 12px;
+  }
+
+  .quote {
+    height: 30px;
+  }
+
+  .img {
+    height: 200px;
+    border-radius: 16px;
+  }
+
+  .postActions {
+    gap: 10px;
+    margin-top: 16px;
+  }
+}
+
+
+
 /* Sidebar Skeleton */
 
 .activityCard {
@@ -105,8 +165,13 @@
 }
 
 @keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 .thumb {
