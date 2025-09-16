@@ -138,3 +138,121 @@
     display: none; 
   }
 }
+
+
+/* Public Feed Styles */
+
+.header1 {
+  position: fixed;
+  width: 95%;
+  top: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 3%;
+  background: black;
+  transition: all 0.4s ease;
+}
+.headertop1{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.headertop2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-evenly;
+
+}
+
+.logoicon1{
+  width: 32px;
+  height: 32px;
+  background: white;
+  flex-shrink: 0;
+  border-radius: 5px;
+}
+
+.logotext1 {
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 600;
+  white-space: nowrap;
+  font-size: 22px;
+}
+
+.signinbtn{
+    background: #21262d;
+    color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  border: 2px;
+}
+
+
+.navheader{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav1 {
+  padding: 0 2px 4px;
+  overflow-x: auto;
+  width: 80%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+}
+
+.nav1::-webkit-scrollbar {
+  display: none;
+}
+
+.topiclist1 {
+  display: inline-flex;
+  gap: 8px;
+  list-style: none;
+  flex-wrap: nowrap;
+  min-width: max-content;
+
+}
+
+.topicbtn1 {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 16px;
+  background-color: transparent;
+  color: white;
+  border: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+
+  .header1 {
+    margin-left: -6%;
+  }
+
+  .nav1 {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 1px 2px;
+  }
+
+  .topicbtn11 {
+    font-size: 12px;
+    padding: 5px 10px;
+  }
+}
+
+
+

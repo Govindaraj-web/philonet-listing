@@ -3,8 +3,8 @@ import ActivityCard from "./ActivityCard";
 import styles from "./Sidebar.module.css";
 import ActivitySkeleton from "../ui/ActivitySkeleton";
 
-const Sidebar = ({ sidebarArticles, loading, isLoggedIn }) => {
-  if (!isLoggedIn) return null;
+const Sidebar = ({ sidebarArticles, loading }) => {
+  
   return (
     <aside className={styles.sidebar}>
       {loading ? (

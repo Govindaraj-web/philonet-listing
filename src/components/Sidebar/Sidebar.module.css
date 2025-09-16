@@ -1,4 +1,5 @@
 .sidebar {
+  display: block;
   flex: 2;
   background: #161b22;
   padding: 16px;
@@ -70,4 +71,10 @@
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+@media (max-width:768px){
+  .sidebar{
+    display: none;
+  }
 }
