@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import styles from "./Header.module.css";
 
 const PublicFeedHeader = ({ onLogin }) => {
@@ -23,7 +24,7 @@ const PublicFeedHeader = ({ onLogin }) => {
                     <div className={styles.logotext1}>Philonet.ai</div>
                 </div>
                 <button onClick={onLogin} className={styles.signinbtn}>
-                    Sign In
+                   <Link to="/private" className={styles.linkdemo}> Sign In</Link>
                 </button>
             </div>
             <div className={styles.navheader}>
